@@ -1,4 +1,4 @@
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="AI 视频脚本 · Yuzuha-crawl" WindowStartupLocation="CenterOwner" Width="780" Height="660" MinWidth="640" MinHeight="510" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#273F53">
+<Window xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="AI 视频脚本 · Yuzuha-crawl" WindowStartupLocation="CenterOwner" Width="780" Height="660" MinWidth="640" MinHeight="510" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#273F53">
 <Border Margin="16" CornerRadius="16" Padding="20" Background="#F5FFFFFF"><DockPanel>
 <StackPanel DockPanel.Dock="Top">
 <TextBlock FontSize="22" FontWeight="SemiBold" Text="AI 视频脚本"/>
@@ -11,3 +11,4 @@
 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"><Button Name="Output" Content="打开脚本目录"/><Button Name="Copy" Content="复制全文" Margin="8,0"/><Button Name="Prompt" Content="复制生成提示词" Background="#397873" Foreground="White"/></StackPanel>
 <TextBox Name="Result" Height="Auto" VerticalContentAlignment="Top" Padding="12" VerticalScrollBarVisibility="Auto" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" Style="{x:Null}"/>
 </DockPanel></Border></Window>
+
