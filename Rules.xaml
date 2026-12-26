@@ -1,0 +1,14 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="按条件排除" Width="508" SizeToContent="Height" ResizeMode="NoResize" WindowStartupLocation="CenterOwner" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#273F53">
+<Border Background="#F4FFFFFF" Margin="16" Padding="22,18" CornerRadius="15">
+<StackPanel>
+<TextBlock FontSize="21" FontWeight="SemiBold" Text="按条件排除"/>
+<TextBlock Margin="0,6,0,15" Text="留空即忽略。等于门槛的视频会保留。" Foreground="#516B80"/>
+<DockPanel><TextBlock Text="筛选范围" VerticalAlignment="Center" Width="102"/><ComboBox Name="Scope" SelectedIndex="0" Height="32" VerticalContentAlignment="Center"><ComboBoxItem Content="全部候选（含主界面隐藏的视频）"/><ComboBoxItem Content="当前显示的视频"/><ComboBoxItem Content="当前显示且勾选的视频"/></ComboBox></DockPanel>
+<StackPanel Orientation="Horizontal" Margin="0,17,0,6"><RadioButton GroupName="Mode" Content="满足任一条件" IsChecked="True" Margin="0,0,28,0"/><RadioButton GroupName="Mode" Name="Every" Content="满足全部条件"/></StackPanel>
+<DockPanel Margin="0,9,0,0"><TextBlock Width="102" VerticalAlignment="Center" Text="播放量低于"/><TextBlock DockPanel.Dock="Right" Width="110" Margin="12,0,0,0" VerticalAlignment="Center" Text="次，例如 10万"/><TextBox Name="Plays" MaxLength="18"/></DockPanel>
+<DockPanel Margin="0,9,0,0"><TextBlock Width="102" VerticalAlignment="Center" Text="点赞量低于"/><TextBlock DockPanel.Dock="Right" Width="110" Margin="12,0,0,0" VerticalAlignment="Center" Text="次，例如 500"/><TextBox Name="Hearts" MaxLength="18"/></DockPanel>
+<DockPanel Margin="0,9,0,0"><TextBlock Width="102" VerticalAlignment="Center" Text="点赞率低于"/><TextBlock DockPanel.Dock="Right" Width="110" Margin="12,0,0,0" VerticalAlignment="Center" Text="%（赞 ÷ 播放）"/><TextBox Name="Rate" MaxLength="12"/></DockPanel>
+<DockPanel Margin="0,10,0,0"><TextBlock Width="102" VerticalAlignment="Center" Text="发布日期早于"/><DatePicker Name="Before" Height="32" Language="zh-CN"/></DockPanel>
+<Border CornerRadius="10" Background="#E5F2EF" Margin="0,15,0,14" Padding="12,8"><TextBlock Name="Preview" MinHeight="45" LineHeight="22" TextWrapping="Wrap" Foreground="#285D56"/></Border>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button Content="取消" IsCancel="True" Margin="0,0,8,0"/><Button Name="Apply" Background="#397873" Foreground="White" MinWidth="145"/></StackPanel>
+</StackPanel></Border></Window>

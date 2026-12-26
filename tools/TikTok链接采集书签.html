@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>TikTok 链接采集书签 · Yuzuha-crawl</title>
+<style>
+  body{font-family:"Microsoft YaHei",Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 24px;line-height:1.8;color:#1f2937;background:#f7fafc}
+  h1{font-size:24px}
+  .bookmark{display:inline-block;margin:18px 0;padding:16px 28px;border-radius:12px;background:#0f766e;color:#fff;text-decoration:none;font-size:19px;font-weight:700;box-shadow:0 4px 14px rgba(15,118,110,.28);cursor:grab}
+  .bookmark:hover{background:#115e59}
+  .tip{background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:18px 24px}
+  code{background:#eef2f7;padding:1px 6px;border-radius:5px}
+  li{margin:6px 0}
+</style>
+</head>
+<body>
+<h1>TikTok 搜索链接采集书签</h1>
+<p>搜索被拼图验证挡住时，用平时登录的普通 Chrome 搜索，再点这个书签一次收集当前页面的视频链接。</p>
+
+<h2>把按钮拖到书签栏</h2>
+<p><a class="bookmark" href="javascript:(function(){try{var s=new Set();document.querySelectorAll('a[href*=&quot;/video/&quot;]').forEach(function(a){var m=a.href.match(/^https:\/\/www\.tiktok\.com\/@[\w.-]+\/video\/\d+/);if(m)s.add(m[0]);});var t=Array.from(s).slice(0,30).join('\n');if(!t){alert('没有找到视频链接，请确认当前页是 TikTok 搜索结果并向下滚动加载。');return;}function ok(){alert('已复制 '+Math.min(s.size,30)+' 条 TikTok 视频链接。回到 Yuzuha-crawl 点「导入剪贴板链接」。');}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){prompt('自动复制失败，请按 Ctrl+C 手动复制：',t);});}else{prompt('请按 Ctrl+C 手动复制：',t);}}catch(e){alert('采集失败：'+e);}})();" title="拖我到 Chrome 书签栏">⭐ 采集 TikTok 视频链接</a></p>
+<p>看不到书签栏时，在 Chrome 按 <code>Ctrl+Shift+B</code> 显示书签栏；如果无法拖动，可以在书签栏右键「添加网页」，名称填 <b>TikTok链接采集</b>，然后把上面按钮的链接地址复制到「网址」里。</p>
+
+<div class="tip">
+<h2>使用方法</h2>
+<ol>
+<li>在普通 Chrome 中打开 TikTok，搜索关键词，滚动到出现想下载的视频列表（可多滚几屏加载更多）。</li>
+<li>点击书签栏里的「采集 TikTok 视频链接」。页面会提示已复制的条数；最多 30 条，自动去重。</li>
+<li>回到 Yuzuha-crawl，点主界面右上方的「导入剪贴板链接」。</li>
+<li>导入后如需要可先点「分析数据」筛选，再点「下载所选」。</li>
+</ol>
+<p><b>提示：</b>如果页面提示自动复制失败，会弹出文本框，按 <code>Ctrl+C</code> 复制后回程序导入即可。该工具只读取当前页面已显示出来的视频链接，不绕过 TikTok 的人机验证，也不会请求额外接口。</p>
+</div>
+</body>
+</html>

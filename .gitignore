@@ -1,0 +1,15 @@
+auth/
+*Profile*/
+Scripts/
+Videos/
+checks/
+*.zip
+*.exe
+excluded.json
+*.log
+.env
+__pycache__/
+vendor/
+media/
+runtime/
+*.txt

@@ -1,0 +1,13 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="AI 视频脚本 · Yuzuha-crawl" WindowStartupLocation="CenterOwner" Width="780" Height="660" MinWidth="640" MinHeight="510" FontFamily="Microsoft YaHei UI" FontSize="14" Foreground="#273F53">
+<Border Margin="16" CornerRadius="16" Padding="20" Background="#F5FFFFFF"><DockPanel>
+<StackPanel DockPanel.Dock="Top">
+<TextBlock FontSize="22" FontWeight="SemiBold" Text="AI 视频脚本"/>
+<TextBlock Margin="0,6,0,12" TextWrapping="Wrap" Text="选择有权处理的本地视频（最长 5 分钟）。点击生成将把压缩画面、音频和要求发给 Google Gemini，可能产生 API 费用。"/>
+<DockPanel><Button Name="Browse" DockPanel.Dock="Right" Content="选择视频" Margin="8,0,0,0"/><TextBox Name="FileName" IsReadOnly="True"/></DockPanel>
+<DockPanel Margin="0,10"><TextBlock VerticalAlignment="Center" Text="模型  "/><TextBox Name="Model" Width="188" Text="gemini-flash-latest"/><TextBlock Text="   Gemini API Key   " VerticalAlignment="Center"/><PasswordBox Name="Secret" Padding="8" VerticalContentAlignment="Center" ToolTip="仅本次运行使用，留空读取 GEMINI_API_KEY 环境变量"/></DockPanel>
+<DockPanel><Button Name="Go" DockPanel.Dock="Right" Content="一键生成" Background="#397873" Foreground="White" Margin="8,0,0,0"/><TextBlock VerticalAlignment="Center" Text="创作要求（可选）  "/><TextBox Name="Brief" MaxLength="1500" ToolTip="例如：改编为 15 秒竖屏带货视频，提供中英文提示词"/></DockPanel>
+<TextBlock Name="Message" Margin="0,10" Foreground="#36645E" TextWrapping="Wrap" Text="密钥仅本次运行有效，也可留空使用 GEMINI_API_KEY。"/>
+</StackPanel>
+<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"><Button Name="Output" Content="打开脚本目录"/><Button Name="Copy" Content="复制全文" Margin="8,0"/><Button Name="Prompt" Content="复制生成提示词" Background="#397873" Foreground="White"/></StackPanel>
+<TextBox Name="Result" Height="Auto" VerticalContentAlignment="Top" Padding="12" VerticalScrollBarVisibility="Auto" IsReadOnly="True" TextWrapping="Wrap" AcceptsReturn="True" Style="{x:Null}"/>
+</DockPanel></Border></Window>
